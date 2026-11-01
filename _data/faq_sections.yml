@@ -1,0 +1,34 @@
+# Sections of the FAQ, in order. legacy: anchors of the old single-page faq.html
+- id: basics
+  title: "About the app and installation"
+  legacy: [installation]
+- id: providers
+  title: "Providers, playlists and EPG"
+  legacy: [provider-playlist-configuration]
+- id: connection
+  title: "Connection problems"
+  legacy: []
+- id: playback
+  title: "Playback"
+  legacy: [playback]
+- id: features
+  title: "Screens and features"
+  legacy: [general-issues]
+- id: recording
+  title: "Recording"
+  legacy: [recording]
+- id: premium
+  title: "Premium"
+  legacy: [premium]
+- id: business
+  title: "Resellers and white label"
+  legacy: [managing-activations-for-multiple-users-partnership--reseller, re-branding--white-label-app]
+- id: restrictions
+  title: "Parental control and shared devices"
+  legacy: [restricting-functionality-for-users-of-the-app]
+- id: formats
+  title: "Playlist and library formats"
+  legacy: [technical-staff-playlist-edit]
+- id: about
+  title: "Downloads and contacts"
+  legacy: [more-information]

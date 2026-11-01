@@ -4,19 +4,27 @@
     "name:lv": "Testa video",
     "category": "Action",
     "info": {
-      "poster": "http://poster/image.jpg",
+      "poster": "http://example.com/poster/movie.jpg",
+      "plot": "Something happens...",
       "rating": "5.5",
+      "year": 2019,
+      "duration": 5400,
       "genre": [
         "drama",
         "history"
-      ]
+      ],
+      "imdb": "tt0000001"
     },
-    "video": "http://video/file.mp4"
+    "video": "http://example.com/video/file.mp4"
   },
   {
-    "name": "Test serial",
-    "category": "Drama",
+    "name": "Test series",
+    "category": {
+      "name": "Drama",
+      "icon": "http://example.com/icons/drama.png"
+    },
     "info": {
+      "poster": "http://example.com/poster/series.jpg",
       "genre": [
         "drama",
         "history"
@@ -26,10 +34,7 @@
       {
         "season": 1,
         "info": {
-          "genre": [
-            "drama",
-            "history"
-          ]
+          "plot": "The first season."
         },
         "episodes": [
           {
@@ -38,11 +43,41 @@
             "info": {
               "plot": "Something happens...",
               "cast": [
-                "John Dow1",
-                "Jane Dow2"
-              ]
+                "John Doe",
+                "Jane Doe"
+              ],
+              "duration": 2700
             },
-            "video": "http://episodes/file.mp4"
+            "video": "http://example.com/episodes/s01e01.mp4"
+          },
+          {
+            "episode": 2,
+            "name": "Protected episode",
+            "headers": {
+              "Referer": "http://example.com/"
+            },
+            "drm": "clearkey",
+            "drmkey": "0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210",
+            "video": "http://example.com/episodes/s01e02.mpd"
+          },
+          {
+            "episode": 3,
+            "video": "http://example.com/episodes/s01e03.mp4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Evening talk show",
+    "tv_show": true,
+    "category": "Talk shows",
+    "seasons": [
+      {
+        "episodes": [
+          {
+            "name": "Episode with guests",
+            "video": "http://example.com/shows/talk1.mp4"
           }
         ]
       }

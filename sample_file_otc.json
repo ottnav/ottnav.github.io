@@ -1,24 +1,37 @@
 {
   "provider": {
-    "epg": "url/to/epg/xml.gz"
+    "epg": "http://example.com/epg.xml.gz",
+    "archive_type": "shift",
+    "archive_days": 3
   },
   "categories": {
     "main": {
       "name": "General channels",
-      "name:es": "Generale"
+      "name:es": "Generales"
+    },
+    "adult": {
+      "name": "Adult",
+      "adult": true
     }
   },
   "channels": [
     {
       "category": "main",
       "name": "Sample Channel 1",
-      "name:es": "Spanish name of channel1",
-      "url": "url/to/channel/stream"
+      "name:es": "Canal de ejemplo 1",
+      "number": 1,
+      "epg_id": "sample1",
+      "icon": "http://example.com/logo/sample1.png",
+      "url": "http://example.com/live/sample1/index.m3u8"
     },
     {
       "category": "main",
       "name": "Sample Channel 2",
-      "url": "url/to/channel/stream"
+      "number": 2,
+      "headers": { "Referer": "http://example.com/" },
+      "drm_type": "clearkey",
+      "drm_key": "0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210",
+      "url": "http://example.com/live/sample2/manifest.mpd"
     }
   ]
 }

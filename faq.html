@@ -1,0 +1,89 @@
+---
+layout: default
+title: OTT Navigator FAQ
+---
+{%- comment -%}
+The index of the FAQ. Links to the old single-page FAQ (faq.html#<anchor>) keep working:
+the script below sends a known anchor on to its article, and without scripts the anchor
+still lands on the item of the list that links to it. The anchors come from the articles'
+front matter (legacy: the article itself, legacy_inner: a part of it) and from the sections.
+{%- endcomment -%}
+{%- assign articles = site.faq | sort: "order" -%}
+<script>
+(function () {
+  var map = {
+    {%- for a in articles -%}
+      {%- for id in a.legacy %}
+    "{{ id }}": "{{ a.url | relative_url }}",
+      {%- endfor -%}
+      {%- for id in a.legacy_inner %}
+    "{{ id }}": "{{ a.url | relative_url }}#{{ id }}",
+      {%- endfor -%}
+    {%- endfor %}
+    "changelog": "{{ '/changelog.html' | relative_url }}"
+  };
+  function go() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (map.hasOwnProperty(id)) location.replace(map[id]);
+  }
+  go();
+  window.addEventListener("hashchange", go);
+})();
+</script>
+<link rel="stylesheet" href="{{ '/assets/faq.css' | relative_url }}">
+
+<h1 id="ott-navigator-faq">OTT Navigator FAQ</h1>
+
+<p>Answers to common questions about OTT Navigator, an IPTV player for Android TV, set-top boxes, phones and tablets.
+For the changes of each version see the <a id="changelog" href="{{ '/changelog.html' | relative_url }}">changelog</a>.</p>
+
+<p><input id="faq-filter" class="faq-filter" type="search" placeholder="Search the questions" aria-label="Search the questions"></p>
+
+<ul class="faq-toc">
+{%- for s in site.data.faq_sections %}
+  <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+{%- endfor %}
+</ul>
+
+{%- for s in site.data.faq_sections %}
+<section class="faq-section" data-section="{{ s.id }}">
+  <h2 id="{{ s.id }}">{%- for id in s.legacy -%}<span id="{{ id }}"></span>{%- endfor -%}{{ s.title }}</h2>
+  <ul class="faq-list">
+  {%- assign items = articles | where: "section", s.id -%}
+  {%- for a in items %}
+    <li id="{{ a.legacy | first }}">
+      {%- for id in a.legacy offset: 1 -%}<span id="{{ id }}"></span>{%- endfor -%}
+      {%- for id in a.legacy_inner -%}<span id="{{ id }}"></span>{%- endfor -%}
+      <a href="{{ a.url | relative_url }}">{{ a.title }}</a>
+      {%- if a.summary %}<div class="faq-summary">{{ a.summary }}</div>{% endif %}
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+
+<p id="faq-nothing" class="faq-summary" hidden>Nothing found. Try other words, or ask in the <a href="{{ '/faq/about/contacts.html' | relative_url }}">community chat</a>.</p>
+
+<script>
+(function () {
+  var input = document.getElementById("faq-filter");
+  if (!input) return;
+  input.addEventListener("input", function () {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var any = false;
+    var sections = document.querySelectorAll(".faq-section");
+    for (var i = 0; i < sections.length; i++) {
+      var items = sections[i].querySelectorAll("li"), shown = 0;
+      for (var j = 0; j < items.length; j++) {
+        var text = items[j].textContent.toLowerCase();
+        var ok = words.every(function (w) { return text.indexOf(w) >= 0; });
+        items[j].hidden = !ok;
+        if (ok) shown++;
+      }
+      sections[i].hidden = shown === 0;
+      if (shown) any = true;
+    }
+    document.getElementById("faq-nothing").hidden = any;
+  });
+})();
+</script>
